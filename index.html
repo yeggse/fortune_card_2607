@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>오늘의 행운카드</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            background:linear-gradient(135deg,#FFF8E8,#FFE9C9);
+
+            font-family:Pretendard,sans-serif;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            min-height:100vh;
+
+            padding:30px;
+
+        }
+
+        .container{
+
+            width:100%;
+
+            max-width:700px;
+
+            text-align:center;
+
+        }
+
+        h1{
+
+            font-size:35px;
+
+            margin-bottom:10px;
+
+        }
+
+        .subtitle{
+
+            font-size:18px;
+
+            margin-bottom:40px;
+
+            color:#666;
+
+        }
+
+        button{
+
+            background:#ff8f00;
+
+            color:white;
+
+            border:none;
+
+            padding:18px 35px;
+
+            font-size:22px;
+
+            border-radius:50px;
+
+            cursor:pointer;
+
+            transition:.3s;
+
+            box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+
+        }
+
+        .card{
+
+            display:none;
+
+            margin-top:40px;
+
+            animation:fade .8s;
+
+        }
+
+        img{
+
+            width:100%;
+
+            border-radius:18px;
+
+            margin-bottom:20px;
+
+            box-shadow:0 8px 25px rgba(0,0,0,.2);
+
+        }
+
+        .shuffle{
+
+            font-size:70px;
+
+            margin-top:50px;
+
+            display:none;
+
+            animation:spin 0.5s infinite linear;
+
+        }
+
+        @keyframes spin{
+
+            100%{
+
+                transform:rotateY(360deg);
+
+            }
+
+        }
+
+        @keyframes fade{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(20px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎁 오늘의 행운카드</h1>
+
+    <div class="subtitle">
+
+        버튼을 눌러 오늘의 카드를 뽑아보세요
+
+    </div>
+
+    <button onclick="drawCard()">
+
+        카드 뽑기
+
+    </button>
+
+    <div class="shuffle" id="shuffle">
+
+        🃏
+
+    </div>
+
+    <div class="card" id="card">
+
+        <img id="img1">
+
+        <img id="img2">
+
+    </div>
+
+</div>
+
+<script>
+
+    const sets=[
+
+        ["images/set1_1.jpg","images/set1_2.jpg"],
+
+        ["images/set2_1.jpg","images/set2_2.jpg"],
+
+        ["images/set3_1.jpg","images/set3_2.jpg"],
+
+        ["images/set4_1.jpg","images/set4_2.jpg"],
+
+        ["images/set5_1.jpg","images/set5_2.jpg"],
+
+        ["images/set6_1.jpg","images/set6_2.jpg"],
+
+        ["images/set7_1.jpg","images/set7_2.jpg"],
+
+        ["images/set8_1.jpg","images/set8_2.jpg"]
+
+    ];
+
+    function drawCard(){
+
+        document.querySelector("button").style.display="none";
+
+        document.getElementById("shuffle").style.display="block";
+
+        setTimeout(()=>{
+
+            const random=Math.floor(Math.random()*sets.length);
+
+            document.getElementById("img1").src=sets[random][0];
+
+            document.getElementById("img2").src=sets[random][1];
+
+            document.getElementById("shuffle").style.display="none";
+
+            document.getElementById("card").style.display="block";
+
+        },2000);
+
+    }
+
+</script>
+
+</body>
+
+</html>
